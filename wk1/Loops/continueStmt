@@ -1,0 +1,13 @@
+/**
+ *Continue statement
+ */
+
+let windows = ["Google", "Amazon", "Yutube"]
+
+for(let i = 0; i <= windows.length; i++){
+    let windowEle = windows[i]
+    if (windowEle === "Amazon"){
+        continue
+    }
+    console.log(windowEle);
+}
