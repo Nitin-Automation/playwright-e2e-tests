@@ -11,7 +11,12 @@
   "author": "code automation",
   "type": "commonjs",
   "main": "index.js",
-  "scripts": {},
+ "scripts": {
+  "demo:firefox":  "npx playwright test tests/demo/mytest.spec.ts --headed --project=firefox",
+  "demo:chromium": "npx playwright test tests/demo/mytest.spec.ts --headed --project=chromium",
+  "demo:webkit": "npx playwright test tests/demo/mytest.spec.ts --headed --project=webkit",
+  "demo:all":      "npx playwright test tests/demo/mytest.spec.ts --headed"
+},
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11"
