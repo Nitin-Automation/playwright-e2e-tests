@@ -1,24 +1,42 @@
 {
-  "name": "playwright-e2e-tests",
-  "version": "1.0.0",
-  "description": "Playwright E2E test with AI capabilities including MCP",
-  "keywords": [
-    "playwright",
-    "playwright-e2e-tests",
-    "playwrite-mcp"
-  ],
-  "license": "ISC",
-  "author": "code automation",
-  "type": "commonjs",
-  "main": "index.js",
- "scripts": {
-  "demo:firefox":  "npx playwright test tests/demo/mytest.spec.ts --headed --project=firefox",
-  "demo:chromium": "npx playwright test tests/demo/mytest.spec.ts --headed --project=chromium",
-  "demo:webkit": "npx playwright test tests/demo/mytest.spec.ts --headed --project=webkit",
-  "demo:all":      "npx playwright test tests/demo/mytest.spec.ts --headed"
-},
-  "devDependencies": {
-    "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
-  }
+    "name": "playwright-e2e-tests",
+    "version": "1.0.0",
+    "description": "Playwright E2E test with AI capabilities including MCP",
+    "keywords": [
+        "playwright",
+        "playwright-e2e-tests",
+        "playwrite-mcp"
+    ],
+    "license": "ISC",
+    "author": "code automation",
+    "type": "commonjs",
+    "main": "index.js",
+    "scripts": {
+        "dev:make-aptnmt": "npx playwright test --config=config/dev.playwright.config.ts tests/functional/make.aptmnt.spec.ts --headed",
+        "test:make-aptnmt": "npx playwright test --config config/test.playwright.config.ts tests/functional/make.aptmnt.spec.ts --headed",
+        "demo:params": "npx playwright test tests/demo/params.make.aptmnt.spec.ts --headed",
+        "demo:firefox": "npx playwright test tests/demo/mytest.spec.ts --headed --project=firefox",
+        "demo:chromium": "npx playwright test tests/demo/mytest.spec.ts --headed --project=chromium",
+        "demo:webkit": "npx playwright test tests/demo/mytest.spec.ts --headed --project=webkit",
+        "demo:all": "npx playwright test tests/demo/mytest.spec.ts --headed",
+        "make:aptnmt": "npx playwright test tests/functional/make.aptmnt.spec.ts --headed",
+        "ele:int": "npx playwright test tests/demo/ele.handling.spec.ts --headed",
+        "inventry": "npx playwright test tests/functional/inventry.spec.ts --headed",
+        "debug": "npx playwright test tests/demo/debug.make.aptmnt.spec.ts --headed",
+        "debug:ui": "npx playwright test tests/demo/debug.make.aptmnt.spec.ts --ui",
+        "debug:cli": "npx playwright test tests/demo/debug.make.aptmnt.spec.ts --debug",
+        "debug:trace": "npx playwright test tests/demo/debug.make.aptmnt.spec.ts --trace on",
+        "pw-basic-cap": "npx playwright test tests/demo/pw.basic.cap.make.aptmnt.spec.ts --headed",
+        "annotation": "npx playwright test tests/demo/annotation.spec.ts --headed",
+        "tag": "npx playwright test --grep @smoke --headed",
+        "hooks": "npx playwright test tests/functional/hooks.spec.ts --headed"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.65.2",
+        "@types/node": "^26.6.11",
+        "allure-playwright": "^3.16.0",
+        "chalk": "^6.0.1",
+        "dotenv": "^18.0.10",
+        "tsx": "^4.23.15"
+    }
 }
