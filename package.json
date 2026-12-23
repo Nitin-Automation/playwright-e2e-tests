@@ -32,7 +32,8 @@
         "annotation": "npx playwright test tests/demo/annotation.spec.ts --headed",
         "multi:window": "npx playwright test tests/functional/multi.window.spec.ts --headed",
         "tag": "npx playwright test --grep @smoke --headed",
-        "hooks": "npx playwright test tests/functional/hooks.spec.ts --headed"
+        "hooks": "npx playwright test tests/functional/hooks.spec.ts --headed",
+        "login:headed": "npx playwright test tests/functional/login-positive-negative.spec.ts --headed"
     },
     "devDependencies": {
         "@playwright/test": "^1.66.1",
