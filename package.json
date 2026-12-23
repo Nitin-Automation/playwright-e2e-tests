@@ -35,7 +35,7 @@
         "hooks": "npx playwright test tests/functional/hooks.spec.ts --headed"
     },
     "devDependencies": {
-        "@playwright/test": "^1.65.2",
+        "@playwright/test": "^1.66.1",
         "@types/node": "^26.6.11",
         "allure-playwright": "^3.16.0",
         "chalk": "^6.0.1",
