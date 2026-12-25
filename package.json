@@ -12,6 +12,8 @@
     "type": "commonjs",
     "main": "index.js",
     "scripts": {
+        "test:playwright": "npx playwright test",
+        "test:cucumber": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js --import ./features/stepDefinitions/steps.ts ./features/login.feature",
         "test:make-apt": "npx playwright test --config config/test.playwright.config.ts tests/functional/make.apt.spec.ts",
         "test:API": "npx playwright test --config=config/test.playwright.config.ts tests/api/users.api.spec.ts",
         "dev:make-aptnmt": "npx playwright test --config=config/dev.playwright.config.ts tests/functional/make.aptmnt.spec.ts --headed",
@@ -33,14 +35,22 @@
         "multi:window": "npx playwright test tests/functional/multi.window.spec.ts --headed",
         "tag": "npx playwright test --grep @smoke --headed",
         "hooks": "npx playwright test tests/functional/hooks.spec.ts --headed",
-        "login:headed": "npx playwright test tests/functional/login-positive-negative.spec.ts --headed"
+        "login:headed": "npx playwright test tests/functional/login-positive-negative.spec.ts --headed",
+        "test:cucumber:allure": "tsx node_modules/@cucumber/cucumber/bin/cucumber.js --import ./features/stepDefinitions/steps.ts --format allure-cucumberjs/reporter ./features/login.feature",
+        "allure:generate": "allure generate allure-results --clean -o allure-report",
+        "allure:open": "allure open allure-report"
     },
     "devDependencies": {
         "@playwright/test": "^1.66.1",
-        "@types/node": "^26.6.11",
+        "@types/node": "^26.6.12",
+        "allure-commandline": "^2.46.2",
+        "allure-cucumberjs": "^3.16.0",
         "allure-playwright": "^3.16.0",
         "chalk": "^6.0.1",
         "dotenv": "^18.0.10",
-        "tsx": "^4.23.15"
+        "tsx": "^4.23.16"
+    },
+    "dependencies": {
+        "@cucumber/cucumber": "^13.3.0"
     }
 }
